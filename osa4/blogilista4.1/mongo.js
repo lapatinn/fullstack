@@ -1,4 +1,5 @@
 const mongoose = require('mongoose')
+const Blog = require('./models/blog')
 
 if (process.argv.length < 3) {
   console.log('give password as argument')
@@ -11,15 +12,6 @@ if (process.argv.length === 3) {
 
   mongoose.set('strictQuery', false)
   mongoose.connect(url, { family: 4 })
-
-  const blogSchema = new mongoose.Schema({
-    title: String,
-    author: String,
-    url: String,
-    likes: Number,
-  })
-
-  const Blog = mongoose.model('test_blog', blogSchema)
 
   Blog.find({}).then(result => {
     console.log('\ntest_blog:')
@@ -40,15 +32,6 @@ if (process.argv.length === 7) {
 
   mongoose.set('strictQuery', false)
   mongoose.connect(url, { family: 4 })
-
-  const blogSchema = new mongoose.Schema({
-    title: String,
-    author: String,
-    url: String,
-    likes: Number,
-  })
-
-  const Blog = mongoose.model('test_blog', blogSchema)
 
   const blog = new Blog({
     title: input_title,
