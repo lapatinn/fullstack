@@ -77,6 +77,24 @@ test('Posting a blog increases amount of blogs by one', async () => {
   assert.strictEqual(blogTitles.includes(blogPost['title']), true)
 })
 
+test('Posting a blog with no likes sets likes to 0', async () => {
+  const blogPostNoLikes = {
+    title: 'POSTING blogs',
+    author: 'John POST',
+    url: 'postingblogs.com',
+  }
+
+  await api
+    .post('/api/blogs')
+    .send(blogPostNoLikes)
+    .expect(201)
+    .expect('Content-type', /application\/json/)
+
+  const response = await api.get('/api/blogs')
+
+  assert.strictEqual(response.body.at(-1)['likes'], 0)
+})
+
 after(async () => {
   await mongoose.connection.close()
 })
