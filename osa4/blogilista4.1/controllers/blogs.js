@@ -7,15 +7,22 @@ blogsRouter.get('/', async (request, response) => {
 })
 
 blogsRouter.post('/', async (request, response) => {
-  const blog = new Blog({
-    title: request.body.title,
-    author: request.body.author,
-    url: request.body.url,
-    likes: request.body.likes || 0
-  })
+  if (request.body.title && request.body.url) {
+    const blog = new Blog({
+      title: request.body.title,
+      author: request.body.author,
+      url: request.body.url,
+      likes: request.body.likes || 0
+    })
 
-  const savedBlog = await blog.save()
-  response.status(201).json(savedBlog)
+    const savedBlog = await blog.save()
+    response.status(201).json(savedBlog)
+
+  } else {
+    return response.status(400).json({error: 'Content missing'})
+  }
+
+
 })
 
 module.exports = blogsRouter
