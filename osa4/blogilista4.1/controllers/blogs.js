@@ -21,8 +21,11 @@ blogsRouter.post('/', async (request, response) => {
   } else {
     return response.status(400).json({error: 'Content missing'})
   }
+})
 
-
+blogsRouter.delete('/:id', async (request, response) => {
+  await Blog.findByIdAndDelete(request.params.id)
+  response.status(204).end()
 })
 
 module.exports = blogsRouter

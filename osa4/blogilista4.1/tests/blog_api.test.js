@@ -151,6 +151,26 @@ describe('POST data integrity', () => {
   })
 })
 
+describe('Deleting blogs', async () => {
+  test('Deleting a blog returns 204 and deletes the specified blog', async () => {
+    const responseBefore = await api.get('/api/blogs')
+    const blogToDelete = responseBefore.body[0]
+    const idToDelete = blogToDelete.id
+
+    await api
+      .delete(`/api/blogs/${idToDelete}`)
+      .expect(204)
+
+    const responseAfter = await api.get('/api/blogs')
+    idsAfter = responseAfter.body.map(b => b.id)
+
+    assert(!idsAfter.includes(idToDelete))
+    assert.strictEqual(responseAfter.body.length, responseBefore.body.length - 1)
+  })
+})
+
+
+
 after(async () => {
   await mongoose.connection.close()
 })
