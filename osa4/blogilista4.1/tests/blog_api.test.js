@@ -21,6 +21,13 @@ const initialBlogs = [
   }, 
 ]
 
+const blogPost = {
+  title: 'POSTING blogs',
+  author: 'John POST',
+  url: 'postingblogs.com',
+  likes: 67
+}
+
 beforeEach(async () => {
   await Blog.deleteMany({})
   let blogObject = new Blog(initialBlogs[0])
@@ -54,6 +61,20 @@ test('The id-field of blogs is named id, not _id', async () => {
     assert.strictEqual(blog.includes('id'), true)
     assert.strictEqual(blog.includes('_id'), false)
   })
+})
+
+test('Posting a blog increases amount of blogs by one', async () => {
+  await api
+    .post('/api/blogs')
+    .send(blogPost)
+    .expect(201)
+    .expect('Content-type', /application\/json/)
+
+  const response = await api.get('/api/blogs')
+
+  const blogTitles = response.body.map(b => b.title)
+  assert.strictEqual(response.body.length, initialBlogs.length + 1)
+  assert.strictEqual(blogTitles.includes(blogPost['title']), true)
 })
 
 after(async () => {
