@@ -19,13 +19,27 @@ blogsRouter.post('/', async (request, response) => {
     response.status(201).json(savedBlog)
 
   } else {
-    return response.status(400).json({error: 'Content missing'})
+    return response.status(400).json({ error: 'Content missing' })
   }
 })
 
 blogsRouter.delete('/:id', async (request, response) => {
   await Blog.findByIdAndDelete(request.params.id)
   response.status(204).end()
+})
+
+blogsRouter.put('/:id', async (request, response) => {
+  const { likes } = request.body
+
+  const blog = await Blog.findById(request.params.id)
+  if (!blog) {
+    return response.status(404).end()
+  }
+
+  blog.likes = Number(likes)
+
+  const savedBlog = await blog.save()
+  response.json(savedBlog)
 })
 
 module.exports = blogsRouter

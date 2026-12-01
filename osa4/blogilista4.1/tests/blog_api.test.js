@@ -12,13 +12,13 @@ const initialBlogs = [
     author: 'John "Test" Blog',
     url: 'blogsfortesting.com',
     likes: 10,
-  }, 
+  },
   {
     title: 'Testing Blogs 2',
     author: 'Joe "Test" Blogger',
     url: 'blogsfortesting.com',
     likes: 100,
-  }, 
+  },
 ]
 
 const blogPost = {
@@ -106,13 +106,13 @@ describe('POST data integrity', () => {
       url: 'idontliketitles.com',
     }
 
-    await api 
+    await api
       .post('/api/blogs')
       .send(blogPostNoTitle)
       .expect(400)
 
     const response = await api.get('/api/blogs')
-    
+
     assert.strictEqual(response.body.length, initialBlogs.length)
 
   })
@@ -123,13 +123,13 @@ describe('POST data integrity', () => {
       author: 'John Notitle',
     }
 
-    await api 
+    await api
       .post('/api/blogs')
       .send(blogPostNoUrl)
       .expect(400)
 
     const response = await api.get('/api/blogs')
-    
+
     assert.strictEqual(response.body.length, initialBlogs.length)
 
   })
@@ -139,19 +139,19 @@ describe('POST data integrity', () => {
       author: 'John Notitle',
     }
 
-    await api 
+    await api
       .post('/api/blogs')
       .send(blogPostNoTitleNoUrl)
       .expect(400)
 
     const response = await api.get('/api/blogs')
-    
+
     assert.strictEqual(response.body.length, initialBlogs.length)
 
   })
 })
 
-describe('Deleting blogs', async () => {
+describe('Deleting blogs', () => {
   test('Deleting a blog returns 204 and deletes the specified blog', async () => {
     const responseBefore = await api.get('/api/blogs')
     const blogToDelete = responseBefore.body[0]
@@ -169,7 +169,40 @@ describe('Deleting blogs', async () => {
   })
 })
 
+describe('Updating blogs', () => {
+  test('The likes of a blog can be updated', async () => {
+    const responseBefore = await api.get('/api/blogs')
+    const blogToUpdate = responseBefore.body[0]
+    const idToUpdate = blogToUpdate.id
+    const likesBefore = blogToUpdate.likes
 
+    await api
+      .put(`/api/blogs/${idToUpdate}`)
+      .send({ likes: blogToUpdate.likes + 20 })
+      .expect('Content-type', /application\/json/)
+
+    const responseAfter = await api.get('/api/blogs')
+    const likesAfter = responseAfter.body[0].likes
+
+    assert.strictEqual((likesAfter === likesBefore + 20), true)
+  })
+
+  test('Updating a nonexistent id returns 404', async () => {
+    const responseBefore = await api.get('/api/blogs')
+    const blogToUpdate = responseBefore.body[0]
+    const idToUpdate = blogToUpdate.id
+    const likesBefore = blogToUpdate.likes
+
+    await api
+      .put(`/api/blogs/6afb60e2981e4b20ffacd0a3`)
+      .send({ likes: blogToUpdate.likes + 20 })
+      .expect(404)
+
+    const responseAfter = await api.get('/api/blogs')
+    const likesAfter = responseAfter.body[0].likes
+    assert.strictEqual((likesBefore === likesAfter), true)
+  })
+})
 
 after(async () => {
   await mongoose.connection.close()
