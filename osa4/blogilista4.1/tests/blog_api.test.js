@@ -48,6 +48,14 @@ test('A specific blog is within the returned blogs', async () => {
   assert.strictEqual(contents.includes('Testing Blogs 1'), true)
 })
 
+test('The id-field of blogs is named id, not _id', async () => {
+  const response = await api.get('/api/blogs')
+  response.body.map(b => Object.keys(b)).forEach(blog => {
+    assert.strictEqual(blog.includes('id'), true)
+    assert.strictEqual(blog.includes('_id'), false)
+  })
+})
+
 after(async () => {
   await mongoose.connection.close()
 })
