@@ -2,9 +2,9 @@ POST http://localhost:3003/api/blogs
 Content-Type: application/json
 
 {
-    "title": "blog title 4",
-    "author": "John Blog the 4th",
-    "url": "https://johnblog.com",
-    "likes": 10000000000000000
-
+    "title": "Title of tha blog",
+    "author": "Bloggerman",
+    "url": "https://johnblogletsgoooo.com",
+    "likes": 20,
+    "userId": "6b128967e7199cd2ae416ed6"
 }
