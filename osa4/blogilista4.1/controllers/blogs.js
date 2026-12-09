@@ -45,8 +45,29 @@ blogsRouter.post('/', async (request, response) => {
 })
 
 blogsRouter.delete('/:id', async (request, response) => {
-  await Blog.findByIdAndDelete(request.params.id)
-  response.status(204).end()
+  const blog = await Blog.findById(request.params.id)
+
+  console.log('bout to decode')
+  console.log(request.token)
+
+  const decodedToken = jwt.verify(request.token, process.env.SECRET)
+
+  if (!decodedToken.id) {
+    console.log('no id')
+    return response.status(401).json({error: 'token invalid'})
+  }
+  const user = await User.findById(decodedToken.id)
+  console.log(blog)
+  console.log(blog.user.toString())
+  console.log(user.id)
+
+  if (!(blog.user.toString() === user.id.toString())) {
+    console.log('no user found for id')
+    return response.status(401).json({error: 'invalid token'})
+  } else {
+    await Blog.findByIdAndDelete(request.params.id)
+    return response.status(204).end()
+  }
 })
 
 blogsRouter.put('/:id', async (request, response) => {
