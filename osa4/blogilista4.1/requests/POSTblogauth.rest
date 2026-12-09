@@ -1,10 +1,10 @@
 POST http://localhost:3003/api/blogs
 Content-Type: application/json
-Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VybmFtZSI6ImxhdXJpIiwiaWQiOiI2YjEyOTRmOWM5Y2NhZjhlNjdiZGNiZjMiLCJpYXQiOjE3OTYzODI4OTl9.vrbXauzYzOkO4S8pvFGGDyqPpPYUfgWA20KLeC15Hgg
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VybmFtZSI6ImxhdXJpIiwiaWQiOiI2YjEyOTRmOWM5Y2NhZjhlNjdiZGNiZjMiLCJpYXQiOjE3OTY4MzIzMDgsImV4cCI6MTc5NjgzNTkwOH0.F9RPMqiQ_uGX_CoWaRgrmkFwDz2XtZ1NJMPS2r7iKNk
 
 {
-  "title": "Authenticating with tokens 3",
+  "title": "Authenticating with tokens 5",
   "author": "John Auth",
   "url": "www.opsec.com",
-  "likes": 2
+  "likes": 22
 }
