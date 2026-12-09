@@ -3,7 +3,7 @@ Content-Type: application/json
 Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VybmFtZSI6ImxhdXJpIiwiaWQiOiI2YjEyOTRmOWM5Y2NhZjhlNjdiZGNiZjMiLCJpYXQiOjE3OTY4MzIzMDgsImV4cCI6MTc5NjgzNTkwOH0.F9RPMqiQ_uGX_CoWaRgrmkFwDz2XtZ1NJMPS2r7iKNk
 
 {
-  "title": "Authenticating with tokens 6",
+  "title": "Authenticating with tokens 7",
   "author": "John Auth",
   "url": "www.opsec.com",
   "likes": 22
