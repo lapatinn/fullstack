@@ -15,12 +15,24 @@ const App = () => {
     )
   }, [])
 
+  useEffect(() => {
+    const loggedBloggerJSON = window.localStorage.getItem('loggedBlogger')
+    if (loggedBloggerJSON) {
+      const user = JSON.parse(loggedBloggerJSON)
+      setUser(user)
+      blogService.setToken(user.token)
+    }
+  }, [])
+
   const handleLogin = async event => {
     event.preventDefault()
     console.log('logging in with: ', username, password)
 
     try {
       const user = await loginService.login({ username, password })
+      window.localStorage.setItem(
+        'loggedBlogger', JSON.stringify(user)
+      )
       setUser(user)
       setUsername('')
       setPassword('')
@@ -28,6 +40,12 @@ const App = () => {
     } catch {
       console.log('wrong credentials')
     }
+  }
+
+  const handleLogout = () => {
+    window.localStorage.removeItem('loggedBlogger')
+    blogService.setToken(null)
+    setUser(null)
   }
 
   const loginForm = () => (
@@ -75,7 +93,10 @@ const App = () => {
       {!user && loginForm()}
       {user && (
         <div>
-          <p>Logged in as {user.name}</p>
+          <p>
+            Logged in as {user.name} {' '}
+            <button onClick={handleLogout}>Log out</button>
+          </p>
           {showBlogs()}
         </div>
       )}
