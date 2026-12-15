@@ -1,7 +1,11 @@
 import { useState, useEffect } from 'react'
+
 import Blog from './components/Blog'
+import Notification from './components/Notification'
+
 import blogService from './services/blogs'
 import loginService from './services/login'
+
 
 const App = () => {
   const [blogs, setBlogs] = useState([])
@@ -12,6 +16,8 @@ const App = () => {
   const [blogTitle, setBlogTitle] = useState('')
   const [blogAuthor, setBlogAuthor] = useState('')
   const [blogUrl, setBlogUrl] = useState('')
+
+  const [errorMessage, setErrorMessage] = useState(null)
 
   useEffect(() => {
     blogService.getAll().then(blogs =>
@@ -40,9 +46,15 @@ const App = () => {
       setUser(user)
       setUsername('')
       setPassword('')
-      console.log('success with', user)
+      setErrorMessage('Login successful!')
+      setTimeout(() => {
+        setErrorMessage(null)
+      }, 4000)
     } catch {
-      console.log('wrong credentials')
+      setErrorMessage('Wrong credentials!')
+      setTimeout(() => {
+        setErrorMessage(null)
+      }, 4000)
     }
   }
 
@@ -67,6 +79,11 @@ const App = () => {
       setBlogAuthor('')
       setBlogUrl('')
     })
+
+    setErrorMessage(`Blog '${blogObject.title}' added!`)
+    setTimeout(() => {
+      setErrorMessage(null)
+    }, 4000);
   }
 
   const blogForm = () => (
@@ -154,6 +171,8 @@ const App = () => {
 
   return (
     <div>
+      <h1>The blog site</h1>
+      <Notification message={errorMessage} />
       {!user && loginForm()}
       {user && (
         <div>
