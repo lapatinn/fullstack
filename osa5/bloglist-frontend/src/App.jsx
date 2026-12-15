@@ -9,6 +9,10 @@ const App = () => {
   const [password, setPassword] = useState('')
   const [user, setUser] = useState(null)
 
+  const [blogTitle, setBlogTitle] = useState('')
+  const [blogAuthor, setBlogAuthor] = useState('')
+  const [blogUrl, setBlogUrl] = useState('')
+
   useEffect(() => {
     blogService.getAll().then(blogs =>
       setBlogs(blogs)
@@ -48,13 +52,73 @@ const App = () => {
     setUser(null)
   }
 
+  const addBlog = event => {
+    event.preventDefault()
+    const blogObject = {
+      title: blogTitle,
+      author: blogAuthor,
+      url: blogUrl
+    }
+
+    blogService.create(blogObject)
+    .then(returnedBlog => {
+      setBlogs(blogs.concat(returnedBlog))
+      setBlogTitle('')
+      setBlogAuthor('')
+      setBlogUrl('')
+    })
+  }
+
+  const blogForm = () => (
+    <div>
+      <h2>Add blog</h2>
+      <form onSubmit={addBlog}>
+        <div>
+          <div>
+            <label>
+              Title
+              <input
+                type='text'
+                value={blogTitle}
+                onChange={({ target }) => setBlogTitle(target.value)}
+              />
+            </label>
+          </div>
+          <div>
+            <label>
+              Author
+              <input
+                type="text"
+                value={blogAuthor}
+                onChange={({ target }) => setBlogAuthor(target.value)}
+              />
+            </label>
+          </div>
+          <div>
+            <label>
+              Url
+              <input
+                type="text"
+                value={blogUrl}
+                onChange={({ target }) => setBlogUrl(target.value)}
+              />
+            </label>
+          </div>
+        </div>
+        <div>
+          <button type='submit'>Add blog</button>
+        </div>
+      </form>
+    </div>
+  )
+
   const loginForm = () => (
     <div>
       <h2>Login</h2>
       <form onSubmit={handleLogin}>
         <div>
           <label>
-            username
+            Username
             <input
               type="text"
               value={username}
@@ -64,7 +128,7 @@ const App = () => {
         </div>
         <div>
           <label>
-            password
+            Password
             <input
               type="password"
               value={password}
@@ -98,6 +162,7 @@ const App = () => {
             <button onClick={handleLogout}>Log out</button>
           </p>
           {showBlogs()}
+          {blogForm()}
         </div>
       )}
     </div>
