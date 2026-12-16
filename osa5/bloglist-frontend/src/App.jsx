@@ -15,12 +15,7 @@ const App = () => {
   const [password, setPassword] = useState('')
   const [user, setUser] = useState(null)
   const [loginVisible, setLoginVisible] = useState(null)
-
-  const [blogTitle, setBlogTitle] = useState('')
-  const [blogAuthor, setBlogAuthor] = useState('')
-  const [blogUrl, setBlogUrl] = useState('')
   const [blogFormVisible, setBlogFormVisible] = useState(null)
-
   const [errorMessage, setErrorMessage] = useState(null)
 
   useEffect(() => {
@@ -92,20 +87,10 @@ const App = () => {
     )
   }
 
-  const addBlog = event => {
-    event.preventDefault()
-    const blogObject = {
-      title: blogTitle,
-      author: blogAuthor,
-      url: blogUrl
-    }
-
+  const createBlog = (blogObject) => {
     blogService.create(blogObject)
       .then(returnedBlog => {
         setBlogs(blogs.concat(returnedBlog))
-        setBlogTitle('')
-        setBlogAuthor('')
-        setBlogUrl('')
       })
 
     setErrorMessage(`Blog '${blogObject.title}' added!`)
@@ -124,16 +109,8 @@ const App = () => {
           <button onClick={() => setBlogFormVisible(true)}>Add blog</button>
         </div>
         <div style={showWhenVisible} >
-          <BlogForm
-            handleSubmit={addBlog}
-            handleTitleChange={({ target }) => setBlogTitle(target.value)}
-            handleAuthorChange={({ target }) => setBlogAuthor(target.value)}
-            handleUrlChange={({ target }) => setBlogUrl(target.value)}
-            blogTitle={blogTitle}
-            blogAuthor={blogAuthor}
-            blogUrl={blogUrl}
-          />
-          <br/>
+          <BlogForm createBlog={createBlog} />
+          <br />
           <button onClick={() => setBlogFormVisible(false)}>Cancel</button>
         </div>
       </div>

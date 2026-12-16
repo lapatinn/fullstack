@@ -1,15 +1,25 @@
-const BlogForm = ({
-  handleSubmit,
-  handleTitleChange,
-  handleAuthorChange,
-  handleUrlChange,
-  blogTitle,
-  blogAuthor,
-  blogUrl
-}) => {
+import { useState } from "react"
+
+const BlogForm = ({ createBlog }) => {
+  const [blogTitle, setBlogTitle] = useState('')
+  const [blogAuthor, setBlogAuthor] = useState('')
+  const [blogUrl, setBlogUrl] = useState('')
+
+  const addBlog = (event) => {
+    event.preventDefault()
+    createBlog({
+      title: blogTitle,
+      author: blogAuthor,
+      url: blogUrl
+    })
+    setBlogTitle('')
+    setBlogAuthor('')
+    setBlogUrl('')
+  }
+
   return (
     <div>
-     <form onSubmit={handleSubmit}>
+      <form onSubmit={addBlog}>
         <div>
           <div>
             <label>
@@ -17,7 +27,7 @@ const BlogForm = ({
               <input
                 type='text'
                 value={blogTitle}
-                onChange={handleTitleChange}
+                onChange={event => setBlogTitle(event.target.value)}
               />
             </label>
           </div>
@@ -27,7 +37,7 @@ const BlogForm = ({
               <input
                 type="text"
                 value={blogAuthor}
-                onChange={handleAuthorChange}
+                onChange={event => setBlogAuthor(event.target.value)}
               />
             </label>
           </div>
@@ -37,7 +47,7 @@ const BlogForm = ({
               <input
                 type="text"
                 value={blogUrl}
-                onChange={handleUrlChange}
+                onChange={event => setBlogUrl(event.target.value)}
               />
             </label>
           </div>
