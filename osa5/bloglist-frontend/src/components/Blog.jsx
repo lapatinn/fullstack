@@ -1,6 +1,6 @@
 import { useState } from "react"
 
-const Blog = ({ blog }) => {
+const Blog = ({ blog, handleLike }) => {
   const [hidden, setHidden] = useState(true)
   const blogStyle = {
     paddingTop: 5,
@@ -25,10 +25,10 @@ const Blog = ({ blog }) => {
           <p>{blog.author}</p>
           <p>
             Url: {blog.url} <br />
-            Likes: {blog.likes} <button>Like</button> <br />
+            Likes: {blog.likes} <button onClick={() => handleLike(blog)} >Like</button> <br />
             Added by: {blog.user.name}
           </p>
-          
+
         </div>
       )}
     </div>

@@ -20,4 +20,13 @@ const create = async newObject => {
   return response.data
 }
 
-export default { getAll, setToken, create }
+const likeBlog = async blogObject => {
+  const url = `${baseUrl}/${blogObject.id}`
+  const likes = {
+    likes: blogObject.likes + 1
+  }
+  const response = await axios.put(url, likes)
+  return response.data
+}
+
+export default { getAll, setToken, create, likeBlog }
