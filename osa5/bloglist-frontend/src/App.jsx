@@ -1,7 +1,9 @@
 import { useState, useEffect } from 'react'
 
 import Blog from './components/Blog'
+import BlogForm from './components/BlogForm'
 import Notification from './components/Notification'
+import LoginForm from './components/Login'
 
 import blogService from './services/blogs'
 import loginService from './services/login'
@@ -12,10 +14,12 @@ const App = () => {
   const [username, setUsername] = useState('')
   const [password, setPassword] = useState('')
   const [user, setUser] = useState(null)
+  const [loginVisible, setLoginVisible] = useState(null)
 
   const [blogTitle, setBlogTitle] = useState('')
   const [blogAuthor, setBlogAuthor] = useState('')
   const [blogUrl, setBlogUrl] = useState('')
+  const [blogFormVisible, setBlogFormVisible] = useState(null)
 
   const [errorMessage, setErrorMessage] = useState(null)
 
@@ -64,6 +68,30 @@ const App = () => {
     setUser(null)
   }
 
+  const loginForm = () => {
+    const hideWhenVisible = { display: loginVisible ? 'none' : '' }
+    const showWhenVisible = { display: loginVisible ? '' : 'none' }
+
+    return (
+      <div>
+        <div style={hideWhenVisible}>
+          <button onClick={() => setLoginVisible(true)}>Log in</button>
+        </div>
+        <div style={showWhenVisible}>
+          <LoginForm
+            username={username}
+            password={password}
+            handleUsernameChange={({ target }) => setUsername(target.value)}
+            handlePasswordChange={({ target }) => setPassword(target.value)}
+            handleSubmit={handleLogin}
+          />
+          <br />
+          <button onClick={() => setLoginVisible(false)}>Cancel</button>
+        </div>
+      </div>
+    )
+  }
+
   const addBlog = event => {
     event.preventDefault()
     const blogObject = {
@@ -73,12 +101,12 @@ const App = () => {
     }
 
     blogService.create(blogObject)
-    .then(returnedBlog => {
-      setBlogs(blogs.concat(returnedBlog))
-      setBlogTitle('')
-      setBlogAuthor('')
-      setBlogUrl('')
-    })
+      .then(returnedBlog => {
+        setBlogs(blogs.concat(returnedBlog))
+        setBlogTitle('')
+        setBlogAuthor('')
+        setBlogUrl('')
+      })
 
     setErrorMessage(`Blog '${blogObject.title}' added!`)
     setTimeout(() => {
@@ -86,77 +114,31 @@ const App = () => {
     }, 4000);
   }
 
-  const blogForm = () => (
-    <div>
-      <h2>Add blog</h2>
-      <form onSubmit={addBlog}>
-        <div>
-          <div>
-            <label>
-              Title
-              <input
-                type='text'
-                value={blogTitle}
-                onChange={({ target }) => setBlogTitle(target.value)}
-              />
-            </label>
-          </div>
-          <div>
-            <label>
-              Author
-              <input
-                type="text"
-                value={blogAuthor}
-                onChange={({ target }) => setBlogAuthor(target.value)}
-              />
-            </label>
-          </div>
-          <div>
-            <label>
-              Url
-              <input
-                type="text"
-                value={blogUrl}
-                onChange={({ target }) => setBlogUrl(target.value)}
-              />
-            </label>
-          </div>
-        </div>
-        <div>
-          <button type='submit'>Add blog</button>
-        </div>
-      </form>
-    </div>
-  )
+  const blogForm = () => {
+    const hideWhenVisible = { display: blogFormVisible ? 'none' : '' }
+    const showWhenVisible = { display: blogFormVisible ? '' : 'none' }
 
-  const loginForm = () => (
-    <div>
-      <h2>Login</h2>
-      <form onSubmit={handleLogin}>
-        <div>
-          <label>
-            Username
-            <input
-              type="text"
-              value={username}
-              onChange={({ target }) => setUsername(target.value)}
-            />
-          </label>
+    return (
+      <div>
+        <div style={hideWhenVisible}>
+          <button onClick={() => setBlogFormVisible(true)}>Add blog</button>
         </div>
-        <div>
-          <label>
-            Password
-            <input
-              type="password"
-              value={password}
-              onChange={({ target }) => setPassword(target.value)}
-            />
-          </label>
+        <div style={showWhenVisible} >
+          <BlogForm
+            handleSubmit={addBlog}
+            handleTitleChange={({ target }) => setBlogTitle(target.value)}
+            handleAuthorChange={({ target }) => setBlogAuthor(target.value)}
+            handleUrlChange={({ target }) => setBlogUrl(target.value)}
+            blogTitle={blogTitle}
+            blogAuthor={blogAuthor}
+            blogUrl={blogUrl}
+          />
+          <br/>
+          <button onClick={() => setBlogFormVisible(false)}>Cancel</button>
         </div>
-        <button type="submit">login</button>
-      </form>
-    </div>
-  )
+      </div>
+    )
+  }
 
   const showBlogs = () => {
     return (
@@ -181,6 +163,7 @@ const App = () => {
             <button onClick={handleLogout}>Log out</button>
           </p>
           {showBlogs()}
+          <h2>Add blog</h2>
           {blogForm()}
         </div>
       )}
