@@ -2,17 +2,25 @@ import { useState } from "react"
 
 const Blog = ({ blog }) => {
   const [hidden, setHidden] = useState(true)
+  const blogStyle = {
+    paddingTop: 5,
+    paddingBottom: 5,
+    paddingLeft: 5,
+    border: 'solid',
+    borderWidth: 1.5,
+    marginBottom: 5
+  }
 
   return (
     <div>
       {hidden && (
-        <div>
+        <div style={blogStyle}>
           {blog.title} <button onClick={() => setHidden(false)}>View</button>
         </div>
       )}
 
       {!hidden && (
-        <div>
+        <div style={blogStyle}>
           <strong>{blog.title}</strong> <button onClick={() => setHidden(true)}>Hide</button>
           <p>{blog.author}</p>
           <p>
