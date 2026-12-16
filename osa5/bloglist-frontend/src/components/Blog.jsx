@@ -1,4 +1,4 @@
-import { useState } from "react"
+import { useState } from 'react'
 
 const Blog = ({ blog, handleLike, handleDelete, handleAccessCheck }) => {
   const [hidden, setHidden] = useState(true)
@@ -28,9 +28,9 @@ const Blog = ({ blog, handleLike, handleDelete, handleAccessCheck }) => {
             Likes: {blog.likes} <button onClick={() => handleLike(blog)} >Like</button> <br />
             Added by: {blog.user.name}
           </p>
-          
+
           {handleAccessCheck(blog) && (<p><button onClick={() => handleDelete(blog)}>Delete</button></p>)}
-          
+
         </div>
       )}
     </div>

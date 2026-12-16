@@ -71,14 +71,14 @@ const App = () => {
   const handleDelete = async blog => {
     if (window.confirm('Confirm delete?')) {
       try {
-        const updated = await blogService.deleteBlog(blog)
+        await blogService.deleteBlog(blog)
         const res = await blogService.getAll()
         setBlogs(res)
       } catch {
         setErrorMessage('Error deleting blog!')
         setTimeout(() => {
           setErrorMessage(null)
-        }, 4000);
+        }, 4000)
       }
     }
   }
@@ -122,7 +122,7 @@ const App = () => {
     setErrorMessage(`Blog '${blogObject.title}' added!`)
     setTimeout(() => {
       setErrorMessage(null)
-    }, 4000);
+    }, 4000)
   }
 
   const blogForm = () => {
