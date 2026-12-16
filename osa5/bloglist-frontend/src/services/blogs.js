@@ -14,7 +14,7 @@ const getAll = () => {
 
 const create = async newObject => {
   const config = {
-    headers: {Authorization: token}
+    headers: { Authorization: token }
   }
   const response = await axios.post(baseUrl, newObject, config)
   return response.data
@@ -29,4 +29,14 @@ const likeBlog = async blogObject => {
   return response.data
 }
 
-export default { getAll, setToken, create, likeBlog }
+const deleteBlog = async blogObject => {
+  const config = {
+    headers: { Authorization: token }
+  }
+
+  const url = `${baseUrl}/${blogObject.id}`
+  const response = await axios.delete(url, config)
+  return response.data
+}
+
+export default { getAll, setToken, create, likeBlog, deleteBlog }

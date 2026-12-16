@@ -65,7 +65,28 @@ const App = () => {
 
   const handleLike = async blog => {
     const updated = await blogService.likeBlog(blog)
-    setBlogs(blogs.map(b => b.id === blog.id ? {...updated, user: blog.user} : b))
+    setBlogs(blogs.map(b => b.id === blog.id ? { ...updated, user: blog.user } : b))
+  }
+
+  const handleDelete = async blog => {
+    if (window.confirm('Confirm delete?')) {
+      try {
+        const updated = await blogService.deleteBlog(blog)
+        const res = await blogService.getAll()
+        setBlogs(res)
+      } catch {
+        setErrorMessage('Error deleting blog!')
+        setTimeout(() => {
+          setErrorMessage(null)
+        }, 4000);
+      }
+    }
+  }
+
+  const handleAccessCheck = (blog) => {
+    if (!(blog.user.id === user.id)) {
+      return false
+    } else return true
   }
 
   const loginForm = () => {
@@ -127,12 +148,15 @@ const App = () => {
       <div>
         <h2>Blogs</h2>
         {blogs.sort((a, b) => b.likes - a.likes).map(blog =>
-          <Blog key={blog.id} blog={blog} handleLike={handleLike} />
+          <Blog key={blog.id} blog={blog}
+            handleLike={handleLike}
+            handleDelete={handleDelete}
+            handleAccessCheck={handleAccessCheck}
+          />
         )}
       </div>
     )
   }
-
   return (
     <div>
       <h1>The blog site</h1>
