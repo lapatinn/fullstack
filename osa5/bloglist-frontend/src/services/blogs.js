@@ -4,7 +4,7 @@ const baseUrl = '/api/blogs'
 let token = null
 
 const setToken = newToken => {
-  token = `Bearer ${newToken}`
+  token = newToken ? `Bearer ${newToken}` : null
 }
 
 const getAll = () => {
@@ -13,9 +13,9 @@ const getAll = () => {
 }
 
 const create = async newObject => {
-  const config = {
+  const config = token ? {
     headers: { Authorization: token }
-  }
+  } : {}
   const response = await axios.post(baseUrl, newObject, config)
   return response.data
 }
@@ -30,9 +30,9 @@ const likeBlog = async blogObject => {
 }
 
 const deleteBlog = async blogObject => {
-  const config = {
+  const config = token ? {
     headers: { Authorization: token }
-  }
+  }: {}
 
   const url = `${baseUrl}/${blogObject.id}`
   const response = await axios.delete(url, config)
