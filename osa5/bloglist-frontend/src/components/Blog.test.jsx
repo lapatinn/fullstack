@@ -61,3 +61,32 @@ test('clicking button shows author, url, likes', async () => {
   expect(likes).toBeDefined()
   expect(mockHandler.mock.calls).toHaveLength(1)
 })
+
+test('clicking like button twice calls handleLike twice', async () => {
+  const blog = {
+    title: 'Component testing',
+    author: 'John Component',
+    url: 'component.com',
+    user: { name: 'Jauri' },
+    likes: 0,
+  }
+  const mockHandler = vi.fn()
+  const mockLikeHandler = vi.fn()
+
+  render(<Blog blog={blog} handleAccessCheck={mockHandler} handleLike={mockLikeHandler} />)
+
+  const user = userEvent.setup()
+
+  const button = screen.getByText('View')
+  await user.click(button)
+
+  const title = screen.getByText('Component testing', { exact: false })
+  const url = screen.getByText('component.com', { exact: false })
+  const likes = screen.getByText('0', { exact: false })
+
+  const likeButton = screen.getByText('Like')
+  await user.click(likeButton)
+  await user.click(likeButton)
+  expect(mockHandler.mock.calls).toHaveLength(1)
+  expect(mockLikeHandler.mock.calls).toHaveLength(2)
+})
