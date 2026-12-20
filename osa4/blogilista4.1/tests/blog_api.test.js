@@ -40,7 +40,7 @@ beforeEach(async () => {
   await User.deleteMany({})
 
   const passwordHash = await bcrypt.hash(validUser.password, 10)
-  const user = await new User({ username: validUser.username, passwordHash }).save()
+  const user = await new User({ username: validUser.username, passwordHash, name: 'Root'}).save()
 
   const loginResponse = await api
     .post('/api/login')
@@ -49,11 +49,16 @@ beforeEach(async () => {
   token = loginResponse.body.token
 
   for (const blog of initialBlogs) {
+    console.log('bout to save blog with user:', user._id)
     const saved = await new Blog({ ...blog, user: user._id }).save()
+    console.log('saved blog with:', saved.user)
     user.blogs = user.blogs.concat(saved._id)
   }
 
   await user.save()
+  console.log('conn:', mongoose.Collection.name, mongoose.connection.host)
+  console.log('db collection:', Blog.collection.name)
+  console.log('db name:', mongoose.connection.db.databaseName)
 })
 
 describe('GET-method and data integrity', () => {

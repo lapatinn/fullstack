@@ -4,6 +4,7 @@ const supertest = require('supertest')
 const assert = require('node:assert')
 const bcrypt = require('bcrypt')
 const User = require('../models/user')
+const Blog = require('../models/blog')
 const helper = require('./test_helper')
 const app = require('../app')
 const api = supertest(app)
@@ -12,9 +13,10 @@ const api = supertest(app)
 describe('when there is initially one user at db', () => {
   beforeEach(async () => {
     await User.deleteMany({})
+    await Blog.deleteMany({})
 
     const passwordHash = await bcrypt.hash('sekret', 10)
-    const user = new User({ username: 'root', passwordHash })
+    const user = new User({ username: 'root', passwordHash, name: 'Root' })
 
     await user.save()
   })
