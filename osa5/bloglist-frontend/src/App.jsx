@@ -14,7 +14,6 @@ const App = () => {
   const [username, setUsername] = useState('')
   const [password, setPassword] = useState('')
   const [user, setUser] = useState(null)
-  const [loginVisible, setLoginVisible] = useState(null)
   const [blogFormVisible, setBlogFormVisible] = useState(null)
   const [errorMessage, setErrorMessage] = useState(null)
 
@@ -91,15 +90,10 @@ const App = () => {
   }
 
   const loginForm = () => {
-    const hideWhenVisible = { display: loginVisible ? 'none' : '' }
-    const showWhenVisible = { display: loginVisible ? '' : 'none' }
 
     return (
       <div>
-        <div style={hideWhenVisible}>
-          <button onClick={() => setLoginVisible(true)}>Log in</button>
-        </div>
-        <div style={showWhenVisible}>
+        <div>
           <LoginForm
             username={username}
             password={password}
@@ -107,8 +101,6 @@ const App = () => {
             handlePasswordChange={({ target }) => setPassword(target.value)}
             handleSubmit={handleLogin}
           />
-          <br />
-          <button onClick={() => setLoginVisible(false)}>Cancel</button>
         </div>
       </div>
     )
