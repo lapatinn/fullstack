@@ -30,4 +30,42 @@ describe('Blog app', () => {
     const login = page.getByText('Login')
     await expect(login).toBeVisible()
   })
+
+  describe('Login', () => {
+    test('Succeeds with correct credentials', async ({ page }) => {
+      await page.goto('http:localhost:5173')
+      const locator = page.getByText('Login')
+      await expect(locator).toBeVisible()
+
+      await page.getByRole('textbox').first().fill('test')
+      await page.getByRole('textbox').last().fill('test')
+      await page.getByRole('button', { name: 'Log in' }).click()
+
+      await expect(page.getByText('Logged in as Tester')).toBeVisible()
+    })
+
+    test('Fails with wrong credentials', async ({ page }) => {
+      await page.goto('http:localhost:5173')
+
+      await page.getByRole('textbox').first().fill('wrong')
+      await page.getByRole('textbox').last().fill('wrong')
+      await page.getByRole('button', { name: 'Log in' }).click()
+
+      await expect(page.getByText('Wrong credentials!')).toBeVisible()
+    })
+  })
+
+  describe('When logged in', () => {
+    test('A new blog can be added', async ({ page }) => {
+      await page.goto('http:localhost:5173')
+
+      const locator = page.getByText('Login')
+      await expect(locator).toBeVisible()
+
+      await page.getByRole('textbox').first().fill('test')
+      await page.getByRole('textbox').last().fill('test')
+      await page.getByRole('button', { name: 'Log in' }).click()
+
+    })
+  })
 })
