@@ -66,6 +66,18 @@ describe('Blog app', () => {
       await page.getByRole('textbox').last().fill('test')
       await page.getByRole('button', { name: 'Log in' }).click()
 
+      await page.getByRole('button', { name: 'Add blog' }).click()
+
+      const textBoxes = await page.getByRole('textbox').all()
+
+      await textBoxes[0].fill('Blog title')
+      await textBoxes[1].fill('John tester')
+      await textBoxes[2].fill('www.omgomgomg.com')
+
+      await page.getByRole('button', { name: 'Send' }).click()
+      await expect(page.getByText('Blog title')).toBeVisible()
+
+
     })
   })
 })
