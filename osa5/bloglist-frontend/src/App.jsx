@@ -1,9 +1,14 @@
 import { useState, useEffect } from 'react'
+import {
+  BrowserRouter as Router,
+  Routes, Route, Link, useNavigate
+} from 'react-router-dom'
 
 import Blog from './components/Blog'
 import BlogForm from './components/BlogForm'
 import Notification from './components/Notification'
 import LoginForm from './components/Login'
+import BlogList from './components/BlogList'
 
 import blogService from './services/blogs'
 import loginService from './services/login'
@@ -16,6 +21,7 @@ const App = () => {
   const [user, setUser] = useState(null)
   const [blogFormVisible, setBlogFormVisible] = useState(null)
   const [errorMessage, setErrorMessage] = useState(null)
+  const navigate = useNavigate()
 
   useEffect(() => {
     blogService.getAll().then(blogs =>
@@ -45,6 +51,7 @@ const App = () => {
       setUser(user)
       setUsername('')
       setPassword('')
+      navigate('/')
       setErrorMessage('Login successful!')
       setTimeout(() => {
         setErrorMessage(null)
@@ -89,11 +96,7 @@ const App = () => {
     }
   }
 
-  const handleAccessCheck = (blog) => {
-    if (!(blog.user.id === user.id)) {
-      return false
-    } else return true
-  }
+  const handleAccessCheck = blog => user !== null && blog.user?.id === user.id
 
   const loginForm = () => {
 
@@ -142,36 +145,38 @@ const App = () => {
     )
   }
 
-  const showBlogs = () => {
-    return (
-      <div>
-        <h2>Blogs</h2>
-        {blogs.sort((a, b) => b.likes - a.likes).map(blog =>
-          <Blog key={blog.id} blog={blog}
-            handleLike={handleLike}
-            handleDelete={handleDelete}
-            handleAccessCheck={handleAccessCheck}
-          />
-        )}
-      </div>
-    )
+  const padding = {
+    padding: 5
   }
+
   return (
     <div>
-      <h1>The blog site</h1>
-      <Notification message={errorMessage} />
-      {!user && loginForm()}
-      {user && (
-        <div>
-          <p>
-            Logged in as {user.name} {' '}
-            <button onClick={handleLogout}>Log out</button>
-          </p>
-          {showBlogs()}
-          <h2>Add blog</h2>
-          {blogForm()}
-        </div>
-      )}
+      <div>
+        <Link style={padding} to='/'>blogs</Link>
+        {user
+          ? <button onClick={handleLogout}>Log out</button>
+          : <Link style={padding} to='/login'>Log in</Link>}
+      </div>
+
+      <Routes>
+        <Route path='/' element={
+          <BlogList
+            blogs={blogs}
+            handleLike={handleLike}
+            handleDelete={handleDelete}
+            handleAccessCheck={handleAccessCheck} />
+        } />
+
+        <Route path='/login' element={<LoginForm
+          username={username}
+          password={password}
+          handleUsernameChange={({ target }) => setUsername(target.value)}
+          handlePasswordChange={({ target }) => setPassword(target.value)}
+          handleSubmit={handleLogin}
+        />} />
+
+      </Routes>
+
     </div>
   )
 }
