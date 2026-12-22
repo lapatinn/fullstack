@@ -4,7 +4,6 @@ import {
   Routes, Route, Link, useNavigate
 } from 'react-router-dom'
 
-import Blog from './components/Blog'
 import BlogForm from './components/BlogForm'
 import Notification from './components/Notification'
 import LoginForm from './components/Login'
@@ -97,23 +96,6 @@ const App = () => {
   }
 
   const handleAccessCheck = blog => user !== null && blog.user?.id === user.id
-
-  const loginForm = () => {
-
-    return (
-      <div>
-        <div>
-          <LoginForm
-            username={username}
-            password={password}
-            handleUsernameChange={({ target }) => setUsername(target.value)}
-            handlePasswordChange={({ target }) => setPassword(target.value)}
-            handleSubmit={handleLogin}
-          />
-        </div>
-      </div>
-    )
-  }
 
   const createBlog = (blogObject) => {
     blogService.create(blogObject)
