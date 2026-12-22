@@ -1,15 +1,10 @@
 const { test, expect, describe, beforeEach } = require('@playwright/test')
+const { loginWith, resetAndPostUsers, addBlog } = require('./helper')
+
 
 describe('Front page', () => {
   beforeEach(async ({ page, request }) => {
-    await request.post('http://localhost:3003/api/testing/reset')
-    await request.post('http://localhost:3003/api/users', {
-      data: {
-        name: 'Tester',
-        username: 'test',
-        password: 'test'
-      }
-    })
+    await resetAndPostUsers(request)
     await page.goto('http://localhost:5173')
   })
 
@@ -33,95 +28,42 @@ describe('Front page', () => {
 
 describe('Login', () => {
   beforeEach(async ({ page, request }) => {
-    await request.post('http://localhost:3003/api/testing/reset')
-    await request.post('http://localhost:3003/api/users', {
-      data: {
-        name: 'Tester',
-        username: 'test',
-        password: 'test'
-      }
-    })
+    await resetAndPostUsers(request)
     await page.goto('http://localhost:5173')
   })
 
   test('Succeeds with correct credentials', async ({ page }) => {
     await page.goto('http:localhost:5173')
-    const locator = await page.getByText('Login')
+    const locator = page.getByText('Login')
     await expect(locator).toBeVisible()
 
-    await page.getByRole('textbox').first().fill('test')
-    await page.getByRole('textbox').last().fill('test')
-    await page.getByRole('button', { name: 'Log in' }).click()
+    await loginWith(page, 'test', 'test')
 
     await expect(page.getByText('Logged in as Tester')).toBeVisible()
   })
 
   test('Fails with wrong credentials', async ({ page }) => {
     await page.goto('http:localhost:5173')
-
-    await page.getByRole('textbox').first().fill('wrong')
-    await page.getByRole('textbox').last().fill('wrong')
-    await page.getByRole('button', { name: 'Log in' }).click()
-
+    await loginWith(page, 'wrong', 'wrong')
     await expect(page.getByText('Wrong credentials!')).toBeVisible()
   })
 })
 
 describe('When logged in', () => {
   beforeEach(async ({ page, request }) => {
-    await request.post('http://localhost:3003/api/testing/reset')
-    await request.post('http://localhost:3003/api/users', {
-      data: {
-        name: 'Tester',
-        username: 'test',
-        password: 'test'
-      }
-    })
-
-    await request.post('http://localhost:3003/api/users', {
-      data: {
-        name: 'Tester2',
-        username: 'test2',
-        password: 'test'
-      }
-    })
-
+    await resetAndPostUsers(request)
     await page.goto('http:localhost:5173')
-
-    await page.getByRole('textbox').first().fill('test')
-    await page.getByRole('textbox').last().fill('test')
-    await page.getByRole('button', { name: 'Log in' }).click()
-
-    await expect(page.getByText('Logged in as Tester')).toBeVisible()
+    await loginWith(page, 'test', 'test')
   })
 
   test('A new blog can be added', async ({ page }) => {
-    await page.goto('http:localhost:5173')
-    await page.getByRole('button', { name: 'Add blog' }).click()
-
-    const textBoxes = await page.getByRole('textbox').all()
-
-    await textBoxes[0].fill('Blog title')
-    await textBoxes[1].fill('John tester')
-    await textBoxes[2].fill('www.omgomgomg.com')
-
+    await addBlog(page, 'Blog title', 'John tester', 'www.test.com')
     await page.getByRole('button', { name: 'Send' }).click()
     await expect(page.getByText('Blog title')).toBeVisible()
   })
 
   test('Liking a blog increases likes', async ({ page }) => {
-    await page.goto('http:localhost:5173')
-    await page.getByRole('button', { name: 'Add blog' }).click()
-
-    const textBoxes = await page.getByRole('textbox').all()
-
-    await textBoxes[0].fill('Blog title')
-    await textBoxes[1].fill('John tester')
-    await textBoxes[2].fill('www.test.com')
-
-    await page.getByRole('button', { name: 'Send' }).click()
-    await expect(page.getByText('Blog title')).toBeVisible()
-
+    await addBlog(page, 'Blog title', 'John tester', 'www.test.com')
 
     await page.getByRole('button', { name: 'View' }).click()
     await expect(page.getByText('Likes: 0')).toBeVisible()
@@ -131,18 +73,7 @@ describe('When logged in', () => {
   })
 
   test('Deleting a blog removes blog from list', async ({ page }) => {
-    await page.goto('http:localhost:5173')
-    await page.getByRole('button', { name: 'Add blog' }).click()
-
-    const textBoxes = await page.getByRole('textbox').all()
-
-    await textBoxes[0].fill('Blog title')
-    await textBoxes[1].fill('John tester')
-    await textBoxes[2].fill('www.test.com')
-
-    await page.getByRole('button', { name: 'Send' }).click()
-    await expect(page.getByText('Blog title')).toBeVisible()
-
+    await addBlog(page, 'Blog title', 'John tester', 'www.test.com')
 
     await page.getByRole('button', { name: 'View' }).click()
 
@@ -159,23 +90,9 @@ describe('When logged in', () => {
   })
 
   test('Only the creator of a blog can see the deleteee button', async ({ page }) => {
-    await page.goto('http:localhost:5173')
-    await page.getByRole('button', { name: 'Add blog' }).click()
-
-    const textBoxes = await page.getByRole('textbox').all()
-
-    await textBoxes[0].fill('Blog title')
-    await textBoxes[1].fill('John tester')
-    await textBoxes[2].fill('www.test.com')
-
-    await page.getByRole('button', { name: 'Send' }).click()
-    await expect(page.getByText('Blog title')).toBeVisible()
-
+    await addBlog(page, 'Blog title', 'John tester', 'www.test.com')
     await page.getByRole('button', { name: 'Log out' }).click()
-
-    await page.getByRole('textbox').first().fill('test2')
-    await page.getByRole('textbox').last().fill('test')
-    await page.getByRole('button', { name: 'Log in' }).click()
+    await loginWith(page, 'test2', 'test')
 
     await expect(page.getByText('Logged in as Tester2')).toBeVisible()
 
