@@ -78,6 +78,14 @@ describe('When logged in', () => {
       }
     })
 
+    await request.post('http://localhost:3003/api/users', {
+      data: {
+        name: 'Tester2',
+        username: 'test2',
+        password: 'test'
+      }
+    })
+
     await page.goto('http:localhost:5173')
 
     await page.getByRole('textbox').first().fill('test')
@@ -145,8 +153,34 @@ describe('When logged in', () => {
     })
 
     await expect(page.getByRole('button', { name: 'Delete' })).toBeVisible()
-    await page.getByRole('button', {name: 'Delete'}).click()
+    await page.getByRole('button', { name: 'Delete' }).click()
 
     await expect(page.getByText(`Blog 'Blog title' deleted!`)).toBeVisible()
+  })
+
+  test('Only the creator of a blog can see the deleteee button', async ({ page }) => {
+    await page.goto('http:localhost:5173')
+    await page.getByRole('button', { name: 'Add blog' }).click()
+
+    const textBoxes = await page.getByRole('textbox').all()
+
+    await textBoxes[0].fill('Blog title')
+    await textBoxes[1].fill('John tester')
+    await textBoxes[2].fill('www.test.com')
+
+    await page.getByRole('button', { name: 'Send' }).click()
+    await expect(page.getByText('Blog title')).toBeVisible()
+
+    await page.getByRole('button', { name: 'Log out' }).click()
+
+    await page.getByRole('textbox').first().fill('test2')
+    await page.getByRole('textbox').last().fill('test')
+    await page.getByRole('button', { name: 'Log in' }).click()
+
+    await expect(page.getByText('Logged in as Tester2')).toBeVisible()
+
+    await page.getByRole('button', { name: 'View' }).click()
+    await expect(page.getByRole('button', { name: 'Delete' })).not.toBeVisible()
+
   })
 })
