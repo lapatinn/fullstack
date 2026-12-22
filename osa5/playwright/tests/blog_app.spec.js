@@ -9,15 +9,11 @@ describe('Front page', () => {
   })
 
   test('front page can be opened', async ({ page }) => {
-    await page.goto('http:localhost:5173')
-
     const locator = page.getByText('The blog site')
     await expect(locator).toBeVisible()
   })
 
   test('Login form is shown', async ({ page }) => {
-    await page.goto('http:localhost:5173')
-
     const locator = page.getByText('The blog site')
     await expect(locator).toBeVisible()
 
@@ -33,7 +29,6 @@ describe('Login', () => {
   })
 
   test('Succeeds with correct credentials', async ({ page }) => {
-    await page.goto('http:localhost:5173')
     const locator = page.getByText('Login')
     await expect(locator).toBeVisible()
 
@@ -43,7 +38,6 @@ describe('Login', () => {
   })
 
   test('Fails with wrong credentials', async ({ page }) => {
-    await page.goto('http:localhost:5173')
     await loginWith(page, 'wrong', 'wrong')
     await expect(page.getByText('Wrong credentials!')).toBeVisible()
   })
