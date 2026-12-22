@@ -48,12 +48,12 @@ const App = () => {
       setErrorMessage('Login successful!')
       setTimeout(() => {
         setErrorMessage(null)
-      }, 4000)
+      }, 5000)
     } catch {
       setErrorMessage('Wrong credentials!')
       setTimeout(() => {
         setErrorMessage(null)
-      }, 4000)
+      }, 5000)
     }
   }
 
@@ -74,11 +74,17 @@ const App = () => {
         await blogService.deleteBlog(blog)
         const res = await blogService.getAll()
         setBlogs(res)
+
+        setErrorMessage(`Blog '${blog.title}' deleted!`)
+        setTimeout(() => {
+          setErrorMessage(null)
+        }, 5000)
+
       } catch {
         setErrorMessage('Error deleting blog!')
         setTimeout(() => {
           setErrorMessage(null)
-        }, 4000)
+        }, 5000)
       }
     }
   }
@@ -115,7 +121,7 @@ const App = () => {
     setErrorMessage(`Blog '${blogObject.title}' added!`)
     setTimeout(() => {
       setErrorMessage(null)
-    }, 4000)
+    }, 5000)
   }
 
   const blogForm = () => {
