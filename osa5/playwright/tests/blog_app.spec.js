@@ -109,7 +109,7 @@ describe('When logged in', () => {
 
     await textBoxes[0].fill('Blog title')
     await textBoxes[1].fill('John tester')
-    await textBoxes[2].fill('www.omgomgomg.com')
+    await textBoxes[2].fill('www.test.com')
 
     await page.getByRole('button', { name: 'Send' }).click()
     await expect(page.getByText('Blog title')).toBeVisible()
@@ -120,5 +120,33 @@ describe('When logged in', () => {
 
     await page.getByRole('button', { name: 'Like' }).click()
     await expect(page.getByText('Likes: 1')).toBeVisible()
+  })
+
+  test('Deleting a blog removes blog from list', async ({ page }) => {
+    await page.goto('http:localhost:5173')
+    await page.getByRole('button', { name: 'Add blog' }).click()
+
+    const textBoxes = await page.getByRole('textbox').all()
+
+    await textBoxes[0].fill('Blog title')
+    await textBoxes[1].fill('John tester')
+    await textBoxes[2].fill('www.test.com')
+
+    await page.getByRole('button', { name: 'Send' }).click()
+    await expect(page.getByText('Blog title')).toBeVisible()
+
+
+    await page.getByRole('button', { name: 'View' }).click()
+
+    page.once('dialog', async (dialog) => {
+      expect(dialog.type()).toContain('confirm')
+      expect(dialog.message()).toContain('Confirm delete?')
+      await dialog.accept()
+    })
+
+    await expect(page.getByRole('button', { name: 'Delete' })).toBeVisible()
+    await page.getByRole('button', {name: 'Delete'}).click()
+
+    await expect(page.getByText(`Blog 'Blog title' deleted!`)).toBeVisible()
   })
 })
