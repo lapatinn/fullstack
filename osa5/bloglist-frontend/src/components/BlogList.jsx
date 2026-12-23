@@ -1,16 +1,17 @@
 import Blog from './Blog'
+import { Link } from 'react-router-dom'
 
-const BlogList = ({ blogs, handleLike, handleDelete, handleAccessCheck }) => {
+const BlogList = ({ blogs }) => {
   return (
     <div>
       <h2>Blogs</h2>
-      {blogs.sort((a, b) => b.likes - a.likes).map(blog =>
-        <Blog key={blog.id} blog={blog}
-          handleLike={handleLike}
-          handleDelete={handleDelete}
-          handleAccessCheck={handleAccessCheck}
-        />
-      )}
+      <ul>
+        {blogs.sort((a, b) => b.likes - a.likes).map(blog =>
+          <li key={blog.id} >
+            <Link to={`/blog/${blog.id}`}>{blog.title}</Link>
+          </li>
+        )}
+      </ul>
     </div>
   )
 }

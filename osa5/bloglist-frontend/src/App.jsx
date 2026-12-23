@@ -1,7 +1,11 @@
 import { useState, useEffect } from 'react'
 import {
   BrowserRouter as Router,
-  Routes, Route, Link, useNavigate
+  Routes,
+  Route,
+  Link,
+  useNavigate,
+  useMatch,
 } from 'react-router-dom'
 
 import BlogForm from './components/BlogForm'
@@ -11,6 +15,7 @@ import BlogList from './components/BlogList'
 
 import blogService from './services/blogs'
 import loginService from './services/login'
+import Blog from './components/Blog'
 
 
 const App = () => {
@@ -70,8 +75,15 @@ const App = () => {
   }
 
   const handleLike = async blog => {
-    const updated = await blogService.likeBlog(blog)
-    setBlogs(blogs.map(b => b.id === blog.id ? { ...updated, user: blog.user } : b))
+    if (user) {
+      const updated = await blogService.likeBlog(blog)
+      setBlogs(blogs.map(b => b.id === blog.id ? { ...updated, user: blog.user } : b))
+    } else {
+      setErrorMessage('Log in to like blogs!')
+      setTimeout(() => {
+        setErrorMessage(null)
+      }, 5000)
+    }
   }
 
   const handleDelete = async blog => {
@@ -131,6 +143,11 @@ const App = () => {
     padding: 5
   }
 
+  const match = useMatch('/blog/:id')
+  const blog = match
+    ? blogs.find(b => b.id === match.params.id)
+    : null
+
   return (
     <div>
       <div>
@@ -138,6 +155,11 @@ const App = () => {
         {user
           ? <button onClick={handleLogout}>Log out</button>
           : <Link style={padding} to='/login'>Log in</Link>}
+      </div>
+
+      <div>
+        <br />
+        <Notification message={errorMessage} />
       </div>
 
       <Routes>
@@ -156,6 +178,17 @@ const App = () => {
           handlePasswordChange={({ target }) => setPassword(target.value)}
           handleSubmit={handleLogin}
         />} />
+
+        <Route path='/blog/:id' element={
+          <Blog
+            blog={blog}
+            handleLike={handleLike}
+            handleDelete={handleDelete}
+            handleAccessCheck={handleAccessCheck}
+          />
+        }
+
+        />
 
       </Routes>
 
