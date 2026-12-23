@@ -93,6 +93,8 @@ const App = () => {
         const res = await blogService.getAll()
         setBlogs(res)
 
+        navigate('/')
+
         setErrorMessage(`Blog '${blog.title}' deleted!`)
         setTimeout(() => {
           setErrorMessage(null)
@@ -114,6 +116,8 @@ const App = () => {
       .then(returnedBlog => {
         setBlogs(blogs.concat(returnedBlog))
       })
+    
+    navigate('/')
 
     setErrorMessage(`Blog '${blogObject.title}' added!`)
     setTimeout(() => {
@@ -153,6 +157,9 @@ const App = () => {
       <div>
         <Link style={padding} to='/'>blogs</Link>
         {user
+          ? <Link style={padding} to='/add_blog'>Add blog</Link>
+          : null}
+        {user
           ? <button onClick={handleLogout}>Log out</button>
           : <Link style={padding} to='/login'>Log in</Link>}
       </div>
@@ -186,9 +193,11 @@ const App = () => {
             handleDelete={handleDelete}
             handleAccessCheck={handleAccessCheck}
           />
-        }
+        } />
 
-        />
+        <Route path='/add_blog' element={
+          <BlogForm createBlog={createBlog} />
+        } />
 
       </Routes>
 

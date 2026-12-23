@@ -14,7 +14,7 @@ const Blog = ({ blog, handleLike, handleDelete, handleAccessCheck }) => {
   return (
     <div>
       <div style={blogStyle}>
-        <h3>{blog.author}: {blog.title}</h3>
+        <h2>{blog.author}: {blog.title}</h2>
 
           <p>Url: <a href={`${blog.url}`}>{blog.url}</a></p>
           <p>Likes: {blog.likes} <button onClick={() => handleLike(blog)} >Like</button></p>

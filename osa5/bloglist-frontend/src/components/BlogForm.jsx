@@ -19,6 +19,7 @@ const BlogForm = ({ createBlog }) => {
 
   return (
     <div>
+      <h2>Add blog</h2>
       <form onSubmit={addBlog}>
         <div>
           <div>
