@@ -188,6 +188,7 @@ const App = () => {
 
         <Route path='/blog/:id' element={
           <Blog
+            user={user}
             blog={blog}
             handleLike={handleLike}
             handleDelete={handleDelete}
