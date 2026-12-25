@@ -6,6 +6,7 @@ import {
   useNavigate,
   useMatch,
 } from 'react-router-dom'
+import { AppBar, Toolbar, Button } from '@mui/material'
 
 import BlogForm from './components/BlogForm'
 import Notification from './components/Notification'
@@ -22,7 +23,6 @@ const App = () => {
   const [username, setUsername] = useState('')
   const [password, setPassword] = useState('')
   const [user, setUser] = useState(null)
-  const [blogFormVisible, setBlogFormVisible] = useState(null)
   const [errorMessage, setErrorMessage] = useState(null)
   const navigate = useNavigate()
 
@@ -55,12 +55,12 @@ const App = () => {
       setUsername('')
       setPassword('')
       navigate('/')
-      setErrorMessage('Login successful!')
+      setErrorMessage({ text: 'Login successful!', type: 'success' })
       setTimeout(() => {
         setErrorMessage(null)
       }, 5000)
     } catch {
-      setErrorMessage('Wrong credentials!')
+      setErrorMessage({ text: 'Wrong credentials!', type: 'error' })
       setTimeout(() => {
         setErrorMessage(null)
       }, 5000)
@@ -78,7 +78,7 @@ const App = () => {
       const updated = await blogService.likeBlog(blog)
       setBlogs(blogs.map(b => b.id === blog.id ? { ...updated, user: blog.user } : b))
     } else {
-      setErrorMessage('Log in to like blogs!')
+      setErrorMessage({ text: 'Log in to like blogs', type: 'error' })
       setTimeout(() => {
         setErrorMessage(null)
       }, 5000)
@@ -94,13 +94,13 @@ const App = () => {
 
         navigate('/')
 
-        setErrorMessage(`Blog '${blog.title}' deleted!`)
+        setErrorMessage({ text: `Blog '${blog.title}' deleted!`, type: 'success' })
         setTimeout(() => {
           setErrorMessage(null)
         }, 5000)
 
       } catch {
-        setErrorMessage('Error deleting blog!')
+        setErrorMessage({ text: 'Error deleting blog', type: 'error' })
         setTimeout(() => {
           setErrorMessage(null)
         }, 5000)
@@ -115,37 +115,18 @@ const App = () => {
       .then(returnedBlog => {
         setBlogs(blogs.concat(returnedBlog))
       })
-    
+
     navigate('/')
 
-    setErrorMessage(`Blog '${blogObject.title}' added!`)
+    setErrorMessage({ text: `Blog '${blogObject.title}' added!`, type: 'success' })
     setTimeout(() => {
       setErrorMessage(null)
     }, 5000)
   }
 
-  const blogForm = () => {
-    const hideWhenVisible = { display: blogFormVisible ? 'none' : '' }
-    const showWhenVisible = { display: blogFormVisible ? '' : 'none' }
-
-    return (
-      <div>
-        <div style={hideWhenVisible}>
-          <button onClick={() => setBlogFormVisible(true)}>Add blog</button>
-        </div>
-        <div style={showWhenVisible} >
-          <BlogForm createBlog={createBlog} />
-          <br />
-          <button onClick={() => setBlogFormVisible(false)}>Cancel</button>
-        </div>
-      </div>
-    )
-  }
-
   const padding = {
     padding: 5
   }
-
   const match = useMatch('/blog/:id')
   const blog = match
     ? blogs.find(b => b.id === match.params.id)
@@ -153,15 +134,17 @@ const App = () => {
 
   return (
     <div>
-      <div>
-        <Link style={padding} to='/'>blogs</Link>
-        {user
-          ? <Link style={padding} to='/add_blog'>Add blog</Link>
-          : null}
-        {user
-          ? <button onClick={handleLogout}>Log out</button>
-          : <Link style={padding} to='/login'>Log in</Link>}
-      </div>
+      <AppBar position="static">
+        <Toolbar>
+          <Button color="inherit"><Link to="/">Blogs</Link></Button>
+          <Button color="inherit">{user
+            ? <Link onClick={handleLogout}>Log out</Link>
+            : <Link style={padding} to='/login'>Log in</Link>}</Button>
+          <Button color="inherit">{user
+            ? <Link style={padding} to='/add_blog'>Add blog</Link>
+            : null}</Button>
+        </Toolbar>
+      </AppBar>
 
       <div>
         <br />
