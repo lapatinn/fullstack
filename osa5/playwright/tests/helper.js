@@ -1,4 +1,5 @@
 const loginWith = async (page, username, password) => {
+  await page.getByRole('link', {name: 'Log in'}).click()
   await page.getByRole('textbox').first().fill(username)
   await page.getByRole('textbox').last().fill(password)
   await page.getByRole('button', { name: 'Log in' }).click()
@@ -24,7 +25,7 @@ const resetAndPostUsers = async (request) => {
 }
 
 const addBlog = async (page, title, author, url) => {
-  await page.getByRole('button', { name: 'Add blog' }).click()
+  await page.getByRole('link', { name: 'Add blog' }).click()
 
   const textBoxes = await page.getByRole('textbox').all()
 
