@@ -71,6 +71,7 @@ const App = () => {
     window.localStorage.removeItem('loggedBlogger')
     blogService.setToken(null)
     setUser(null)
+    navigate('/')
   }
 
   const handleLike = async blog => {

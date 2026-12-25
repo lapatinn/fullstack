@@ -1,28 +1,46 @@
+import { Button, Typography, Link } from '@mui/material'
 
 const Blog = ({ blog, handleLike, handleDelete, handleAccessCheck, user }) => {
-  const blogStyle = {
-    paddingTop: 5,
-    paddingBottom: 5,
-    paddingLeft: 5,
-    marginBottom: 5
-  }
-
-  if(!blog) {
+  if (!blog) {
     return null
   }
 
   return (
     <div>
-      <div style={blogStyle}>
-        <h2>{blog.author}: {blog.title}</h2>
+      <h2>{blog.author}: {blog.title}</h2>
 
-          <p>Url: <a href={`${blog.url}`}>{blog.url}</a></p>
-          <p>Likes: {blog.likes} {user && (<button onClick={() => handleLike(blog)} >Like</button>)}</p>
-          <p>Added by: {blog.user.name}</p>
+      <Typography style={{ marginTop: 10 }}>
+        Url: <Link href={blog.url}>{blog.url}</Link>
+      </Typography>
 
-        {handleAccessCheck(blog) && (<p><button onClick={() => handleDelete(blog)}>Delete</button></p>)}
+      <Typography style={{ marginTop: 10 }}>
+        Likes: {blog.likes}
+      </Typography>
 
-      </div>
+      <Typography style={{ marginTop: 10 }}>
+        Added by: {blog.user.name}
+      </Typography>
+
+      {user && (
+        <Button
+          variant='contained'
+          onClick={() => handleLike(blog)}
+          style={{ marginTop: 10, marginRight: 10 }}
+        >
+          Like
+        </Button>
+      )}
+
+      {handleAccessCheck(blog) && (
+        <Button
+          variant='outlined'
+          color='error'
+          onClick={() => handleDelete(blog)}
+          style={{ marginTop: 10 }}
+        >
+          Delete
+        </Button>
+      )}
     </div>
   )
 }
