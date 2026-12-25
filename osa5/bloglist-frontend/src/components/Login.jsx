@@ -1,3 +1,5 @@
+import { TextField, Button } from '@mui/material'
+
 const LoginForm = ({
   handleSubmit,
   handleUsernameChange,
@@ -11,22 +13,24 @@ const LoginForm = ({
 
       <form onSubmit={handleSubmit}>
         <div>
-          username
-          <input
+          <TextField
+            type='username'
+            label='username'
             value={username}
             onChange={handleUsernameChange}
-          />
+            style={{ marginTop: 10 }}
+          /> 
         </div>
         <div>
-          password
-          <input
-            type="password"
+          <TextField
+            type='password'
+            label='password'
             value={password}
             onChange={handlePasswordChange}
-          />
+            style={{ marginTop: 10 }}
+          /> <br />
         </div>
-        <br />
-        <button type="submit">Log in</button>
+        <Button type='submit' variant='contained' style={{ marginTop: 10 }} >Log in </Button>
       </form>
     </div>
   )

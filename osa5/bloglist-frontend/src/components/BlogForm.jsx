@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { TextField, Button } from '@mui/material'
 
 const BlogForm = ({ createBlog }) => {
   const [blogTitle, setBlogTitle] = useState('')
@@ -22,40 +23,28 @@ const BlogForm = ({ createBlog }) => {
       <h2>Add blog</h2>
       <form onSubmit={addBlog}>
         <div>
-          <div>
-            <label>
-              Title
-              <input
-                type='text'
-                value={blogTitle}
-                onChange={event => setBlogTitle(event.target.value)}
-              />
-            </label>
-          </div>
-          <div>
-            <label>
-              Author
-              <input
-                type="text"
-                value={blogAuthor}
-                onChange={event => setBlogAuthor(event.target.value)}
-              />
-            </label>
-          </div>
-          <div>
-            <label>
-              Url
-              <input
-                type="text"
-                value={blogUrl}
-                onChange={event => setBlogUrl(event.target.value)}
-              />
-            </label>
-          </div>
+          <TextField
+            label='Blog title'
+            value={blogTitle}
+            onChange={event => setBlogTitle(event.target.value)}
+            style={{ marginTop: 10 }}
+          /> <br />
+          <TextField
+            label='Blog author'
+            value={blogAuthor}
+            onChange={event => setBlogAuthor(event.target.value)}
+            style={{ marginTop: 10 }}
+          /> <br />
+          <TextField
+            label='Blog url'
+            value={blogUrl}
+            onChange={event => setBlogUrl(event.target.value)}
+            style={{ marginTop: 10 }}
+          />
         </div>
         <div>
           <br />
-          <button type='submit'>Send</button>
+          <Button type='submit' variant='contained' style={{ marginTop: 10 }} >Send</Button>
         </div>
       </form>
     </div>
