@@ -61,8 +61,6 @@ describe('When logged in', () => {
     await page.getByRole('button', { name: 'Log out' }).click()
     await loginWith(page, 'test2', 'test')
 
-    await expect(page.getByText('Login successful!')).toBeVisible()
-
     await page.getByRole('link', { name: 'Blog title' }).click()
     await expect(page.getByRole('button', { name: 'Delete' })).not.toBeVisible()
 

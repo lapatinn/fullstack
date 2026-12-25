@@ -1,8 +1,8 @@
 const loginWith = async (page, username, password) => {
-  await page.getByRole('link', {name: 'Log in'}).click()
+  await page.getByRole('link', { name: 'Log in' }).click()
   await page.getByRole('textbox').first().fill(username)
   await page.getByRole('textbox').last().fill(password)
-  await page.getByRole('button', { name: 'Log in' }).click()
+  await page.locator('form').getByRole('button', { name: 'Log in' }).click()
 }
 
 const resetAndPostUsers = async (request) => {
@@ -27,11 +27,10 @@ const resetAndPostUsers = async (request) => {
 const addBlog = async (page, title, author, url) => {
   await page.getByRole('link', { name: 'Add blog' }).click()
 
-  const textBoxes = await page.getByRole('textbox').all()
-
-  await textBoxes[0].fill(title)
-  await textBoxes[1].fill(author)
-  await textBoxes[2].fill(url)
+  const textBoxes = page.getByRole('textbox')
+  await textBoxes.nth(0).fill(title)
+  await textBoxes.nth(1).fill(author)
+  await textBoxes.nth(2).fill(url)
 
   await page.getByRole('button', { name: 'Send' }).click()
 }

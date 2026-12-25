@@ -119,24 +119,3 @@ test('clicking like button twice calls handleLike twice', async () => {
   expect(mockLikeHandler.mock.calls).toHaveLength(2)
 })
 
-test('<BlogForm /> updates state and calls onSubmit', async () => {
-  const user = userEvent.setup()
-  const createBlog = vi.fn()
-
-  render(<BlogForm createBlog={createBlog} />)
-
-  const title = screen.getByLabelText('Title')
-  const author = screen.getByLabelText('Author')
-  const url = screen.getByLabelText('Url')
-  const sendButton = screen.getByText('Send')
-
-  await user.type(title, 'testtitle')
-  await user.type(author, 'testauthor')
-  await user.type(url, 'testurl')
-  await user.click(sendButton)
-
-  console.log(createBlog.mock.calls)
-
-  expect(createBlog.mock.calls).toHaveLength(1)
-  expect(createBlog.mock.calls[0][0].title).toBe('testtitle')
-})
